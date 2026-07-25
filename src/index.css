@@ -1,0 +1,456 @@
+:root {
+  --bg-deep: #0c1412;
+  --bg-mid: #15201c;
+  --ink: #f2ebe0;
+  --ink-muted: #b7c0b4;
+  --accent: #d4a35c;
+  --accent-hot: #e07a3a;
+  --wood: #6b4a2e;
+  --panel: rgba(10, 16, 14, 0.72);
+  --line: rgba(242, 235, 224, 0.14);
+  --danger: #ff8a7a;
+  --font-display: 'Bricolage Grotesque', Georgia, serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg-deep);
+  font-family: var(--font-body);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  background: var(--bg-deep);
+}
+
+/* —— Landing —— */
+.landing {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  overflow: hidden;
+}
+
+.landing-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 20%, rgba(212, 163, 92, 0.22), transparent 55%),
+    radial-gradient(ellipse 60% 50% at 15% 80%, rgba(224, 122, 58, 0.18), transparent 50%),
+    linear-gradient(165deg, #1a2a24 0%, #0c1412 48%, #101816 100%);
+  animation: atmosphere-drift 18s ease-in-out infinite alternate;
+}
+
+.landing-atmosphere::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    -18deg,
+    transparent 0 14px,
+    rgba(242, 235, 224, 0.02) 14px 15px
+  );
+  opacity: 0.7;
+}
+
+@keyframes atmosphere-drift {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.04) translate3d(-1.5%, 1%, 0);
+  }
+}
+
+.landing-content {
+  width: min(40rem, 100%);
+  text-align: left;
+  animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.brand {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.4rem, 7vw, 4.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.landing h1 {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+  line-height: 1.25;
+  color: var(--ink-muted);
+  max-width: 28ch;
+}
+
+.lede {
+  margin: 0 0 1.75rem;
+  max-width: 42ch;
+  color: var(--ink-muted);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.85rem 1.4rem;
+  border: 1px solid rgba(212, 163, 92, 0.55);
+  background: linear-gradient(180deg, #e0b06a 0%, var(--accent) 55%, #b8843f 100%);
+  color: #1a1208;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.demo-btn {
+  min-height: 3rem;
+  padding: 0.85rem 1.2rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.demo-btn:hover:not(:disabled) {
+  border-color: rgba(212, 163, 92, 0.55);
+  color: var(--accent);
+}
+
+.demo-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.upload-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.upload-btn.is-busy {
+  opacity: 0.75;
+  cursor: wait;
+}
+
+.upload-btn input {
+  display: none;
+}
+
+.hint {
+  margin: 1rem 0 0;
+  color: rgba(183, 192, 180, 0.75);
+  font-size: 0.85rem;
+}
+
+.error {
+  margin: 0.85rem 0 0;
+  color: var(--danger);
+  font-size: 0.95rem;
+}
+
+/* —— Stage —— */
+.stage-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.stage-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-muted);
+  font-family: var(--font-display);
+  background: var(--bg-deep);
+}
+
+.stage-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.player-ui {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  width: min(52rem, calc(100% - 1.5rem));
+  padding: 0.85rem 1rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  animation: rise-in 0.55s ease both;
+}
+
+.player-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.track-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.brand-mini {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.track-name {
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meta-bits {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.ghost-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  padding: 0.45rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.ghost-btn input {
+  display: none;
+}
+
+.transport {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.play-btn {
+  border: none;
+  background: var(--accent-hot);
+  color: #1a0e08;
+  font-weight: 600;
+  padding: 0.55rem 0.95rem;
+  cursor: pointer;
+}
+
+.scrub {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.time {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.camera-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.camera-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.camera-status strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.camera-status .sep {
+  opacity: 0.45;
+}
+
+.camera-btns {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.camera-btns button {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  padding: 0.35rem 0.55rem;
+  cursor: pointer;
+  font-size: 0.78rem;
+}
+
+.camera-btns button:hover {
+  border-color: rgba(212, 163, 92, 0.55);
+  color: var(--accent);
+}
+
+.hotkeys-hint {
+  margin: 0.55rem 0 0;
+  font-size: 0.75rem;
+  color: rgba(183, 192, 180, 0.7);
+}
+
+.hotkeys-hint kbd {
+  display: inline-block;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.25);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  color: var(--ink);
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+}
+
+.seg button {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  padding: 0.45rem 0.7rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.seg button.is-active {
+  background: rgba(212, 163, 92, 0.18);
+  color: var(--ink);
+}
+
+.quality {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.quality select {
+  background: var(--bg-mid);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .landing-content {
+    text-align: left;
+  }
+
+  .transport {
+    grid-template-columns: auto 1fr;
+  }
+
+  .time {
+    grid-column: 1 / -1;
+  }
+
+  .player-ui {
+    bottom: 0.5rem;
+    padding: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-atmosphere,
+  .landing-content,
+  .player-ui {
+    animation: none;
+  }
+}
